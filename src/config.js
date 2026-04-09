@@ -74,9 +74,9 @@ export function validateConfig(cfg) {
   }
 
   const port = Number(app.port)
-  if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
     errors.push(
-      'Порт задан неверно, значение должно быть целым числом от 1 до 65535',
+      `Порт задан неверно, значение должно быть целым числом от 1 до 65535. Текущий порт: ${port}`,
     )
   }
 
